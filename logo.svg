@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="currentColor" color="#4f5d2f" role="img" aria-label="Mannaful">
+  <style>@media (prefers-color-scheme: dark) { svg { color: #76d6b0; } }</style>
+  <!-- Laurel: two curved branches of leaves meeting at the base. -->
+  <g id="branch">
+    <path d="M30 56 C18 50 12 38 14 22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+    <ellipse cx="13" cy="20" rx="3" ry="6" transform="rotate(-12 13 20)"/>
+    <ellipse cx="9.5" cy="29" rx="2.8" ry="5.6" transform="rotate(-40 9.5 29)"/>
+    <ellipse cx="19.5" cy="27" rx="2.6" ry="5.2" transform="rotate(30 19.5 27)"/>
+    <ellipse cx="10.5" cy="39" rx="2.8" ry="5.6" transform="rotate(-60 10.5 39)"/>
+    <ellipse cx="20.5" cy="37.5" rx="2.6" ry="5.2" transform="rotate(20 20.5 37.5)"/>
+    <ellipse cx="16" cy="48" rx="2.8" ry="5.6" transform="rotate(-75 16 48)"/>
+    <ellipse cx="25" cy="46" rx="2.5" ry="5" transform="rotate(5 25 46)"/>
+  </g>
+  <use href="#branch" transform="translate(64 0) scale(-1 1)"/>
+</svg>

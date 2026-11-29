@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mannaful — Know what's safe to spend</title>
+  <meta name="description" content="Mannaful shows what's safe to spend between paychecks, so you can give, save, and get out of debt. For iPhone, iPad, and Mac.">
+  <link rel="canonical" href="https://getmannaful.com/">
+  <link rel="icon" href="/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <meta property="og:title" content="Mannaful">
+  <meta property="og:description" content="Know what's safe to spend between paychecks, so you can give, save, and get out of debt.">
+  <meta property="og:url" content="https://getmannaful.com/">
+  <meta property="og:type" content="website">
+  <script>document.documentElement.classList.add('js')</script>
+  <script src="/site.js" defer></script>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="laurel" viewBox="0 0 64 64">
+      <g id="b" fill="currentColor">
+        <path d="M30 56 C18 50 12 38 14 22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+        <ellipse cx="13" cy="20" rx="3" ry="6" transform="rotate(-12 13 20)"/>
+        <ellipse cx="9.5" cy="29" rx="2.8" ry="5.6" transform="rotate(-40 9.5 29)"/>
+        <ellipse cx="19.5" cy="27" rx="2.6" ry="5.2" transform="rotate(30 19.5 27)"/>
+        <ellipse cx="10.5" cy="39" rx="2.8" ry="5.6" transform="rotate(-60 10.5 39)"/>
+        <ellipse cx="20.5" cy="37.5" rx="2.6" ry="5.2" transform="rotate(20 20.5 37.5)"/>
+        <ellipse cx="16" cy="48" rx="2.8" ry="5.6" transform="rotate(-75 16 48)"/>
+        <ellipse cx="25" cy="46" rx="2.5" ry="5" transform="rotate(5 25 46)"/>
+      </g>
+      <use href="#b" transform="translate(64 0) scale(-1 1)"/>
+    </symbol>
+  </svg>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><svg aria-hidden="true"><use href="#laurel"/></svg>Mannaful</a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="#try">Try it</a>
+        <a href="#features">Features</a>
+        <a href="#debt">Debt payoff</a>
+        <a href="#privacy">Privacy</a>
+        <a href="/support/">Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <div class="wrap hero hero-split">
+      <div class="hero-copy">
+        <svg class="mark" aria-hidden="true"><use href="#laurel"/></svg>
+        <h1>Know what's safe to spend.</h1>
+        <p class="lede">Your balance minus every bill, savings goal, and cushion before payday, so you can give, save, and get out of debt.</p>
+        <div class="hero-actions">
+          <span class="badge">Coming soon to the App Store</span>
+          <a class="button-ghost" href="#try">Try the calculator</a>
+        </div>
+        <p class="fine">For iPhone, iPad, and Mac · Try it free for one month</p>
+      </div>
+
+      <div class="phone" aria-label="Example Mannaful screen" role="img">
+        <div class="phone-screen">
+          <div class="phone-notch"></div>
+          <p class="ps-label">Safe to Spend</p>
+          <p class="ps-amount"><span data-count="412">$412</span></p>
+          <p class="ps-sub">until Friday's paycheck · 4 days</p>
+          <div class="ps-meter"><span style="--fill: 62%"></span></div>
+          <p class="ps-section">Coming up before payday</p>
+          <ul class="ps-list">
+            <li style="--i:0"><span class="dot bill"></span>Electric<b>−$146</b><small>Tue</small></li>
+            <li style="--i:1"><span class="dot bill"></span>Phone<b>−$85</b><small>Wed</small></li>
+            <li style="--i:2"><span class="dot give"></span>Giving<b>−$120</b><small>Thu</small></li>
+            <li style="--i:3"><span class="dot save"></span>Emergency fund<b>−$50</b><small>Thu</small></li>
+            <li style="--i:4"><span class="dot pay"></span>Paycheck<b class="in">+$1,940</b><small>Fri</small></li>
+          </ul>
+          <div class="ps-chip">🎉 Store card paid off in 3 months</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- How it works -->
+    <section class="steps">
+      <div class="wrap">
+        <ol class="step-row">
+          <li class="reveal"><span class="step-n">1</span><h3>Add your paydays</h3><p>Weekly, every two weeks, twice a month, or irregular.</p></li>
+          <li class="reveal"><span class="step-n">2</span><h3>List bills &amp; goals</h3><p>Bills, debt payments, giving, and savings land on the right pay period.</p></li>
+          <li class="reveal"><span class="step-n">3</span><h3>Spend with confidence</h3><p>One number tells you what's free until the next paycheck.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Interactive calculator -->
+    <section id="try">
+      <div class="wrap">
+        <h2>Try it: what's safe to spend?</h2>
+        <p class="intro">Move the sliders. This is the math Mannaful does for you every day, automatically.</p>
+
+        <div class="calc reveal">
+          <form class="calc-inputs" id="calc" onsubmit="return false">
+            <label>
+              <span>Checking balance <output for="balance">$2,400</output></span>
+              <input type="range" id="balance" min="0" max="6000" step="25" value="2400">
+            </label>
+            <label>
+              <span>Bills due before payday <output for="bills">$1,340</output></span>
+              <input type="range" id="bills" min="0" max="5000" step="10" value="1340">
+            </label>
+            <label>
+              <span>Giving &amp; savings set aside <output for="goals">$300</output></span>
+              <input type="range" id="goals" min="0" max="2000" step="10" value="300">
+            </label>
+            <label>
+              <span>Cushion <output for="cushion">$150</output></span>
+              <input type="range" id="cushion" min="0" max="1000" step="10" value="150">
+            </label>
+            <fieldset class="seg">
+              <legend>Days until payday</legend>
+              <label><input type="radio" name="days" value="4"> 4</label>
+              <label><input type="radio" name="days" value="7" checked> 7</label>
+              <label><input type="radio" name="days" value="14"> 14</label>
+            </fieldset>
+          </form>
+
+          <div class="calc-result" aria-live="polite">
+            <p class="cr-label">Safe to Spend</p>
+            <p class="cr-amount" id="safe">$610</p>
+            <p class="cr-sub" id="perday">About $87 a day for the next 7 days</p>
+            <div class="stack" aria-hidden="true">
+              <span class="s-bills" id="bar-bills"></span>
+              <span class="s-goals" id="bar-goals"></span>
+              <span class="s-cushion" id="bar-cushion"></span>
+              <span class="s-safe" id="bar-safe"></span>
+            </div>
+            <ul class="legend">
+              <li><i class="s-bills"></i>Bills</li>
+              <li><i class="s-goals"></i>Giving &amp; savings</li>
+              <li><i class="s-cushion"></i>Cushion</li>
+              <li><i class="s-safe"></i>Safe to spend</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features">
+      <div class="wrap">
+        <h2>Everything your money needs, in one place</h2>
+        <p class="intro">Mannaful plans paycheck to paycheck, so the number you see is the number you can actually spend.</p>
+        <div class="grid">
+          <div class="card reveal"><span class="icon" aria-hidden="true">💵</span><h3>Cash flow &amp; Safe to Spend</h3><p>See every paycheck, bill, and transfer ahead, and how much is free until the next payday.</p></div>
+          <div class="card reveal"><span class="icon" aria-hidden="true">🧾</span><h3>Budgets &amp; purchases</h3><p>Track spending against your plan as you go, linked to your pay periods.</p></div>
+          <div class="card reveal"><span class="icon" aria-hidden="true">🛒</span><h3>Grocery planning</h3><p>Set a food fund for each pay period and log trips as you shop.</p></div>
+          <div class="card reveal"><span class="icon" aria-hidden="true">📉</span><h3>Debt payoff &amp; credit lines</h3><p>Plan snowball or avalanche payoff, watch utilization, and never miss a promo deadline.</p></div>
+          <div class="card reveal"><span class="icon" aria-hidden="true">🌱</span><h3>Savings, investments, and giving</h3><p>Fund goals, follow contributions, and keep your giving on track.</p></div>
+          <div class="card reveal"><span class="icon" aria-hidden="true">🏠</span><h3>Plan together</h3><p>Share a household with the people you invite, on iPhone, iPad, and Mac.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Debt demo -->
+    <section id="debt">
+      <div class="wrap">
+        <h2>See your debt-free date move</h2>
+        <p class="intro">An example household with four debts. Pick a strategy and add a little extra each month.</p>
+
+        <div class="debt reveal">
+          <div class="debt-controls">
+            <div class="seg seg-wide" role="radiogroup" aria-label="Payoff strategy">
+              <label><input type="radio" name="strategy" value="snowball" checked> Snowball <small>smallest first</small></label>
+              <label><input type="radio" name="strategy" value="avalanche"> Avalanche <small>highest rate first</small></label>
+            </div>
+            <label class="extra">
+              <span>Extra each month <output for="extra">$150</output></span>
+              <input type="range" id="extra" min="0" max="1000" step="25" value="150">
+            </label>
+            <div class="debt-stats">
+              <div><small>Debt-free</small><strong id="d-date">—</strong></div>
+              <div><small>Interest paid</small><strong id="d-interest">—</strong></div>
+              <div><small>Saved vs. minimums only</small><strong id="d-saved">—</strong></div>
+            </div>
+          </div>
+
+          <div class="debt-visual">
+            <svg id="d-chart" viewBox="0 0 600 220" preserveAspectRatio="none" role="img" aria-label="Total debt balance over time">
+              <path id="d-area" class="d-area" d=""></path>
+              <path id="d-line" class="d-line" d=""></path>
+              <path id="d-base" class="d-base" d=""></path>
+            </svg>
+            <ol class="d-order" id="d-order">
+              <li>Store card · $1,200 · 26.99%</li>
+              <li>Visa · $4,800 · 21.9%</li>
+              <li>Car loan · $9,500 · 7.5%</li>
+              <li>Student loan · $14,000 · 5.5%</li>
+            </ol>
+            <p class="fine">Example numbers. The dashed line shows minimum payments only.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Privacy -->
+    <section id="privacy">
+      <div class="wrap">
+        <div class="callout reveal">
+          <h2>Your finances stay yours</h2>
+          <ul>
+            <li>Your records live on your devices and in your own iCloud account. We can't see them.</li>
+            <li>No ads, no tracking, and no selling your data. Ever.</li>
+            <li>No Mannaful account to create. Your subscription is handled by Apple.</li>
+          </ul>
+          <p><a href="/privacy/">Read the privacy policy</a></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+      <div class="wrap">
+        <h2>Questions</h2>
+        <div class="faq">
+          <details class="reveal">
+            <summary>What is "Safe to Spend"?</summary>
+            <p>It's your balance minus every bill, savings goal, giving amount, and cushion due before your next paycheck. Whatever is left is yours to spend without falling behind.</p>
+          </details>
+          <details class="reveal">
+            <summary>Which devices does it work on?</summary>
+            <p>iPhone, iPad, and Mac. Your data syncs between them through your own iCloud account.</p>
+          </details>
+          <details class="reveal">
+            <summary>Can my spouse and I use it together?</summary>
+            <p>Yes. Share a household with the people you invite, and you'll both see the same plan.</p>
+          </details>
+          <details class="reveal">
+            <summary>How much does it cost?</summary>
+            <p>Try it free for one month. After that it's a subscription through Apple, which you can manage or cancel anytime in your Apple Account settings.</p>
+          </details>
+          <details class="reveal">
+            <summary>Do I need to create an account?</summary>
+            <p>No. There's no Mannaful account. Your subscription is handled by Apple, and your records stay in your iCloud.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Closing CTA -->
+    <section class="cta">
+      <div class="wrap">
+        <div class="cta-box reveal">
+          <svg class="mark" aria-hidden="true"><use href="#laurel"/></svg>
+          <h2>Give every paycheck a plan.</h2>
+          <p>Mannaful is coming soon to the App Store for iPhone, iPad, and Mac.</p>
+          <span class="badge">Coming soon to the App Store</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© 2026 Obietek Studios</span>
+      <nav aria-label="Footer">
+        <a href="/privacy/">Privacy Policy</a>
+        <a href="/support/">Support</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
