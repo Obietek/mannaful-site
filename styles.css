@@ -48,14 +48,22 @@ a:hover { text-decoration-thickness: 2px; }
 .site-header { padding: 20px 0; }
 .site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--bark); text-decoration: none; font-weight: 700; font-size: 1.25rem; }
-.brand svg { width: 34px; height: 34px; color: var(--olive); }
+.brand .logo { width: 36px; height: 36px; }
+/* Logo: the emblem is a mask, so it takes the brand color in light and dark mode. */
+.logo {
+  display: inline-block; flex: none; background-color: var(--olive);
+  -webkit-mask: url(/logo-mark.png) center / contain no-repeat;
+  mask: url(/logo-mark.png) center / contain no-repeat;
+}
 .site-nav { display: flex; gap: 20px; font-size: 0.95rem; }
 .site-nav a { color: var(--slate); text-decoration: none; font-weight: 500; }
 .site-nav a:hover, .site-nav a[aria-current="page"] { color: var(--bark); }
 
 /* Hero */
 .hero { text-align: center; padding: 56px 0 40px; }
-.hero .mark { width: 88px; height: 88px; color: var(--olive); }
+.hero .mark { display: block; width: 96px; height: 96px; }
+.hero-split .mark { margin: 0; }
+.hero:not(.hero-split) .mark { margin: 0 auto; }
 .hero h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); line-height: 1.1; margin: 16px auto 12px; max-width: 16ch; letter-spacing: -0.02em; }
 .hero p.lede { font-size: 1.2rem; color: var(--slate); max-width: 34ch; margin: 0 auto 28px; }
 .badge { display: inline-block; padding: 10px 18px; border-radius: 999px; background: var(--olive); color: var(--on-olive); font-weight: 600; }
@@ -126,6 +134,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 80px; }
   .hero-split { grid-template-columns: 1fr; text-align: center; gap: 36px; }
   .hero-split h1, .hero-split p.lede { margin-left: auto; margin-right: auto; }
   .hero-actions { justify-content: center; }
+  .hero-split .mark { margin: 0 auto; }
   .site-nav { gap: 14px; font-size: .9rem; }
 }
 
@@ -240,7 +249,7 @@ input[type="range"] { width: 100%; accent-color: var(--olive); height: 28px; mar
 
 /* Closing CTA */
 .cta-box { text-align: center; padding: 40px 24px; border-radius: var(--radius); background: var(--card); border: 1px solid var(--border); }
-.cta-box .mark { width: 56px; height: 56px; color: var(--olive); }
+.cta-box .mark { width: 64px; height: 64px; }
 .cta-box p { color: var(--slate); margin: 4px 0 20px; }
 
 /* Scroll reveal (only when JavaScript is running) */

@@ -9,7 +9,11 @@ A static site: plain HTML, CSS, and one small script (`site.js`). No build step,
 | Support | https://getmannaful.com/support | `support/index.html` |
 | Not found | — | `404.html` |
 
-Shared files: `styles.css` (colors match the app's Brand colors, with light and dark mode) and `logo.svg`, which is also the favicon.
+Shared files: `styles.css` (colors match the app's Brand colors, with light and dark mode) and the logo files:
+- `logo-mark.png`: the Mannaful emblem on a transparent background. Pages show it as a CSS mask (`.logo`), so it takes the brand color in light and dark mode.
+- `logo.svg`: the same emblem as the SVG favicon; it also switches color for dark mode.
+- `favicon-64.png`, `apple-touch-icon.png`: icons for older browsers and iPhone home screens.
+- `app-icon.png`: the full app icon, used as the link-preview image (`og:image`).
 
 ## Homepage interactions (`site.js`)
 - Animated phone preview: Safe to Spend counts up, upcoming bills slide in.
