@@ -31,6 +31,7 @@
     <div class="summary">
       <strong>Contact us</strong>
       <p style="margin:8px 0 0">Email <a href="mailto:support@getmannaful.com">support@getmannaful.com</a>. Include your device (iPhone, iPad, or Mac) and its software version, and we'll reply as soon as we can, usually within two business days.</p>
+      <p style="margin:10px 0 0">Jump to: <a href="#ai-tools">Connect AI tools (MCP)</a> · <a href="#terms">Terms of Service</a></p>
     </div>
 
     <h2>Common questions</h2>
@@ -63,6 +64,125 @@
 
     <h3>Can I suggest a feature?</h3>
     <p>Yes, please! Email <a href="mailto:support@getmannaful.com">support@getmannaful.com</a> with your idea.</p>
+
+    <h2 id="ai-tools">Connect AI tools (MCP)</h2>
+    <p>Mannaful has a connector that lets AI assistants such as Claude, Cursor, and VS Code answer questions about your finances, like "How much is safe to spend until Friday?" or "Which debt should I pay off next?" It uses the Model Context Protocol (MCP), an open standard for connecting AI tools to apps.</p>
+
+    <div class="summary">
+      <strong>Connection details</strong>
+      <table class="kv">
+        <tr><th>Server URL</th><td><code>https://sync.getmannaful.com/mcp</code></td></tr>
+        <tr><th>Transport</th><td>Streamable HTTP</td></tr>
+        <tr><th>Authentication</th><td>Header <code>Authorization: Bearer YOUR_TOKEN</code></td></tr>
+        <tr><th>Access</th><td>Read-only. AI tools can read your Mannaful data but can't add, change, or delete anything.</td></tr>
+      </table>
+    </div>
+
+    <h3>Step 1: Create a connection token in Mannaful</h3>
+    <!-- TODO: replace with the exact menu path in the app -->
+    <p>In the Mannaful app, open Settings, go to the AI tools section, and create a connection token. Copy it; you'll paste it into your AI tool in the next step.</p>
+    <p>Treat the token like a password: anyone who has it can read your Mannaful data. Don't share it or put it in files you sync or commit to code repositories. You can revoke a token in the same place in the app at any time, and the connection stops working immediately.</p>
+
+    <h3>Step 2: Add Mannaful to your AI tool</h3>
+    <p>Pick your tool below. In every example, replace <code>YOUR_TOKEN</code> with the token you copied.</p>
+
+    <details class="setup">
+      <summary>Claude (web, desktop, and mobile)</summary>
+      <div class="setup-body">
+        <ol>
+          <li>In Claude, open <strong>Settings › Connectors</strong> and choose <strong>Add › Custom › Web</strong> (the wording may be "Add custom connector").</li>
+          <li>Name it <strong>Mannaful</strong> and enter the server URL <code>https://sync.getmannaful.com/mcp</code>.</li>
+          <li>Open <strong>Request headers</strong>, choose the header name <code>authorization</code>, and enter the value <code>Bearer YOUR_TOKEN</code>.</li>
+          <li>Save, then turn on the Mannaful connector in a chat and ask a question.</li>
+        </ol>
+        <p class="note">On Claude Team and Enterprise plans, an organization Owner adds custom connectors. A connector added with a fixed token sends that token for everyone in the organization, so only use your personal token in a personal plan.</p>
+      </div>
+    </details>
+
+    <details class="setup">
+      <summary>Claude Code</summary>
+      <div class="setup-body">
+        <p>Run this in your terminal:</p>
+        <pre><code>claude mcp add --scope user --transport http mannaful https://sync.getmannaful.com/mcp \
+  --header "Authorization: Bearer YOUR_TOKEN"</code></pre>
+        <p>Then run <code>claude mcp list</code> and check that Mannaful shows as connected.</p>
+      </div>
+    </details>
+
+    <details class="setup">
+      <summary>Cursor</summary>
+      <div class="setup-body">
+        <p>Add this to <code>~/.cursor/mcp.json</code> (your global settings, so the token stays out of your projects), then restart Cursor:</p>
+        <pre><code>{
+  "mcpServers": {
+    "mannaful": {
+      "url": "https://sync.getmannaful.com/mcp",
+      "headers": {
+        "Authorization": "Bearer YOUR_TOKEN"
+      }
+    }
+  }
+}</code></pre>
+      </div>
+    </details>
+
+    <details class="setup">
+      <summary>VS Code (GitHub Copilot)</summary>
+      <div class="setup-body">
+        <p>Run <strong>MCP: Open User Configuration</strong> from the Command Palette and add this. VS Code asks for your token the first time and stores it securely:</p>
+        <pre><code>{
+  "inputs": [
+    { "type": "promptString", "id": "mannaful-token", "description": "Mannaful connection token", "password": true }
+  ],
+  "servers": {
+    "mannaful": {
+      "type": "http",
+      "url": "https://sync.getmannaful.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${input:mannaful-token}"
+      }
+    }
+  }
+}</code></pre>
+      </div>
+    </details>
+
+    <details class="setup">
+      <summary>Other MCP clients</summary>
+      <div class="setup-body">
+        <p>Any client that supports remote Streamable HTTP servers with custom headers works: use the server URL and send the header <code>Authorization: Bearer YOUR_TOKEN</code>.</p>
+        <p>If your client only supports local servers, use the <code>mcp-remote</code> bridge (requires Node.js):</p>
+        <pre><code>{
+  "mcpServers": {
+    "mannaful": {
+      "command": "npx",
+      "args": ["-y", "mcp-remote", "https://sync.getmannaful.com/mcp",
+               "--header", "Authorization:${MANNAFUL_AUTH}"],
+      "env": { "MANNAFUL_AUTH": "Bearer YOUR_TOKEN" }
+    }
+  }
+}</code></pre>
+      </div>
+    </details>
+
+    <h3>Things to try</h3>
+    <ul>
+      <li>"How much is safe to spend until my next paycheck?"</li>
+      <li>"What bills are due this week?"</li>
+      <li>"Compare snowball and avalanche for my debts."</li>
+      <li>"How am I doing on my budget this month?"</li>
+    </ul>
+
+    <h3>Privacy</h3>
+    <p>The connector is off until you create a token. When an AI tool asks a question, the Mannaful data needed to answer it is sent through our sync server to that AI tool, and the AI provider's own privacy policy applies to it from there. Revoke your token in the app to stop access. See the <a href="/privacy/">Privacy Policy</a>.</p>
+
+    <h3>Troubleshooting</h3>
+    <ul>
+      <li><strong>"Unauthorized" or 401 errors:</strong> the token is wrong, revoked, or missing the word <code>Bearer</code> and a space before it. Create a new token and try again.</li>
+      <li><strong>The tool doesn't appear:</strong> restart your AI app after adding the connector, and make sure the connector is turned on for your chat.</li>
+      <li><strong>Old numbers:</strong> make sure Mannaful has synced recently. Open the app on a device that's online.</li>
+      <li><strong>Still stuck?</strong> Email <a href="mailto:support@getmannaful.com">support@getmannaful.com</a> with the AI tool you're using and the error message.</li>
+    </ul>
 
     <h2 id="terms">Terms of Service</h2>
     <p>The rules for using Mannaful. Tap to read them in full.</p>

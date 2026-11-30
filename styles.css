@@ -285,3 +285,19 @@ input[type="range"] { width: 100%; accent-color: var(--olive); height: 28px; mar
 .terms-body { padding: 4px 20px 16px; }
 .terms-body h3 { font-size: 1rem; margin: 20px 0 4px; }
 .terms-body p, .terms-body li { font-size: .96rem; }
+
+/* Developer docs (support page) */
+.doc code { font: .88em/1.5 ui-monospace, "SF Mono", Menlo, Consolas, monospace; background: var(--raised); padding: 2px 6px; border-radius: 6px; overflow-wrap: anywhere; }
+.doc pre { background: var(--raised); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; overflow-x: auto; margin: 8px 0 14px; }
+.doc pre code { background: none; padding: 0; font-size: .84rem; overflow-wrap: normal; }
+.doc .summary table.kv { margin: 10px 0 0; }
+.doc .summary table.kv th { background: none; width: 9.5em; padding-left: 0; }
+.doc .summary table.kv tr:last-child th, .doc .summary table.kv tr:last-child td { border-bottom: 0; }
+.doc details.setup { margin: 10px 0; background: var(--card); border: 1px solid var(--border); border-radius: 14px; }
+.doc details.setup summary { cursor: pointer; list-style: none; padding: 14px 18px; font-weight: 600; display: flex; justify-content: space-between; gap: 12px; }
+.doc details.setup summary::-webkit-details-marker { display: none; }
+.doc details.setup summary::after { content: "+"; color: var(--olive); font-size: 1.3rem; line-height: 1; transition: transform .2s; }
+.doc details.setup[open] summary::after { transform: rotate(45deg); }
+.setup-body { padding: 0 18px 8px; }
+.setup-body ol { padding-left: 1.3em; }
+.setup-body .note { font-size: .92rem; color: var(--slate); }
