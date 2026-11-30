@@ -13,6 +13,15 @@
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
+  // ---- Open the Terms dropdown when linked to /support/#terms ----
+  function openFromHash() {
+    var target = location.hash && document.getElementById(location.hash.slice(1));
+    var details = target && target.nextElementSibling && target.nextElementSibling.nextElementSibling;
+    if (details && details.tagName === 'DETAILS') details.open = true;
+  }
+  window.addEventListener('hashchange', openFromHash);
+  openFromHash();
+
   // ---- Scroll reveal ----
   var reveals = document.querySelectorAll('.reveal');
   // Stagger items that share a parent (cards in a grid, steps in a row).

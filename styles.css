@@ -270,3 +270,18 @@ input[type="range"] { width: 100%; accent-color: var(--olive); height: 28px; mar
 @media (prefers-reduced-motion: reduce) {
   .js .reveal { opacity: 1; transform: none; transition: none; }
 }
+
+/* Terms of Service dropdown (support page) */
+.doc details.terms { margin: 12px 0 0; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); }
+.doc details.terms summary {
+  cursor: pointer; list-style: none; padding: 16px 20px; font-weight: 700;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+}
+.doc details.terms summary::-webkit-details-marker { display: none; }
+.doc details.terms summary span { font-weight: 500; font-size: .88rem; color: var(--slate); margin-left: auto; }
+.doc details.terms summary::after { content: "+"; color: var(--olive); font-size: 1.4rem; line-height: 1; transition: transform .2s; }
+.doc details.terms[open] summary::after { transform: rotate(45deg); }
+.doc details.terms[open] summary { border-bottom: 1px solid var(--border); }
+.terms-body { padding: 4px 20px 16px; }
+.terms-body h3 { font-size: 1rem; margin: 20px 0 4px; }
+.terms-body p, .terms-body li { font-size: .96rem; }
