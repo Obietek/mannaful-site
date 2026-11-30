@@ -103,10 +103,11 @@
   var chart = $('d-chart');
   if (chart) {
     var debts = [
-      { name: 'Store card', balance: 1200, apr: 26.99, min: 40 },
-      { name: 'Visa', balance: 4800, apr: 21.9, min: 120 },
-      { name: 'Car loan', balance: 9500, apr: 7.5, min: 260 },
-      { name: 'Student loan', balance: 14000, apr: 5.5, min: 160 }
+      // Chosen so the two strategies pay debts off in different orders.
+      { name: 'Medical bill', balance: 850, apr: 0, min: 45 },
+      { name: 'Store card', balance: 3200, apr: 29.99, min: 95 },
+      { name: 'Car loan', balance: 6400, apr: 6.9, min: 240 },
+      { name: 'Visa', balance: 9800, apr: 24.9, min: 245 }
     ];
     var monthName = new Intl.DateTimeFormat('en-US', { month: 'short', year: 'numeric' });
 
@@ -177,6 +178,26 @@
       $('d-date').textContent = monthName.format(addMonths(plan.months));
       $('d-interest').textContent = money.format(plan.interest);
       $('d-saved').textContent = extra > 0 ? money.format(base.interest - plan.interest) : '—';
+
+      // Compare with the other strategy so switching modes shows the trade-off.
+      var otherName = strategy === 'snowball' ? 'avalanche' : 'snowball';
+      var other = simulate(otherName, extra);
+      var diff = other.interest - plan.interest;
+      var firstWin = Math.min.apply(null, plan.paidOff);
+      var otherFirstWin = Math.min.apply(null, other.paidOff);
+      var label = function (n) { return n.charAt(0).toUpperCase() + n.slice(1); };
+      var text;
+      if (Math.abs(diff) < 1) {
+        text = 'Both strategies cost about the same here.';
+      } else if (diff > 0) {
+        text = label(strategy) + ' saves ' + money.format(diff) + ' in interest compared with ' + label(otherName) + '.';
+      } else {
+        text = label(otherName) + ' would save ' + money.format(-diff) + ' more in interest';
+        text += firstWin < otherFirstWin
+          ? ', but ' + label(strategy) + ' gets your first debt gone ' + (otherFirstWin - firstWin) + ' months sooner.'
+          : '.';
+      }
+      $('d-compare').textContent = text;
 
       var list = debts.map(function (d, i) { return { d: d, m: plan.paidOff[i] }; })
         .sort(function (a, b) { return a.m - b.m; });
