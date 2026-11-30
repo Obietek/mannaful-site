@@ -301,3 +301,5 @@ input[type="range"] { width: 100%; accent-color: var(--olive); height: 28px; mar
 .setup-body { padding: 0 18px 8px; }
 .setup-body ol { padding-left: 1.3em; }
 .setup-body .note { font-size: .92rem; color: var(--slate); }
+.doc ol.steps-list { padding-left: 1.4em; }
+.doc ol.steps-list li { padding: 3px 0; }
